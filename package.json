@@ -1,0 +1,1 @@
+{"dependencies":{"rizzbase":"^1.3.0"},"description":"See what is taking space, track growth in an encrypted .rizz file, and clean up safely. Built by Tochukwu.","devDependencies":{"electron":"^45.0.0"},"engines":{"node":">=20"},"main":"src/main.js","name":"rizzbase-storage","private":true,"scripts":{"start":"electron .","test":"node --test \"test/*.test.js\""},"version":"0.1.0"}
