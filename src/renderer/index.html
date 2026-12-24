@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>Rizzbase Storage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Rizzbase Storage</h1>
+      <p>What is taking space, what changed, what can safely go. Deletes nothing on its own.</p>
+    </div>
+    <div class="actions">
+      <button id="pick" class="primary">Choose folder or drive</button>
+      <button id="rescan" disabled>Rescan</button>
+    </div>
+  </header>
+
+  <section id="status" class="status">Pick a folder or drive to run your first scan.</section>
+
+  <main id="results" hidden>
+    <section class="stats" id="stats"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Space map</h2>
+        <nav id="breadcrumb"></nav>
+      </div>
+      <canvas id="treemap"></canvas>
+      <p class="hint">Click a block to drill in. Click a breadcrumb to climb back out.</p>
+    </section>
+
+    <div class="columns">
+      <section class="panel">
+        <h2>Largest folders</h2>
+        <div id="folder-tree"></div>
+      </section>
+      <section class="panel">
+        <h2>By file type</h2>
+        <div id="extensions"></div>
+        <h2 class="spaced">Largest files</h2>
+        <div id="largest-files"></div>
+      </section>
+    </div>
+
+    <section class="panel" id="growth-panel" hidden>
+      <h2>What changed since the last scan</h2>
+      <div id="growth"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Cleanup plan <span class="badge">proposal only — nothing is deleted</span></h2>
+      <div class="plan-grid" id="plan"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="history">
+      <strong>Encrypted scan history</strong>
+      <span id="history-state">Locked. History is stored in a sealed .rizz file on this machine; your passphrase is never stored and cannot be recovered.</span>
+      <div class="history-actions">
+        <input id="passphrase" type="password" placeholder="History passphrase" autocomplete="off" />
+        <button id="unlock">Unlock</button>
+        <button id="save-history" disabled>Save scan to history</button>
+        <button id="lock" disabled>Lock</button>
+      </div>
+    </div>
+    <p class="credit">Built by Tochukwu · Public proof build · First proof due Sunday 27 December 2026</p>
+  </footer>
+
+  <script src="treemap.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
